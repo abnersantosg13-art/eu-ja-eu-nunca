@@ -197,6 +197,12 @@ Aguardando o anfitrião iniciar...
 
 <p class="muted" id="roundLabel"></p>
 
+<div id="hostQuestionBox" class="hidden">
+  <p class="muted">ESCOLHA A PERGUNTA DA RODADA</p>
+  <select id="questionSelect" style="width:100%;padding:14px;background:#080808;color:white;border:1px solid #444;border-radius:7px;margin:10px 0">
+  </select>
+</div>
+
 <div id="voting" class="actions hidden">
 <button onclick="sendAnswer('EU JÁ')">EU JÁ</button>
 <button class="secondary" onclick="sendAnswer('EU NUNCA')">EU NUNCA</button>
@@ -503,8 +509,20 @@ async function refresh() {
 
     document.getElementById("voting").classList.toggle(
       "hidden",
-      round === 0 || revealed || answered
+      round === 0 || revealed || answered || isHost
     );
+
+    document.getElementById("hostQuestionBox").classList.toggle(
+      "hidden",
+      !isHost || (round > 0 && !revealed)
+    );
+
+    const questionSelect = document.getElementById("questionSelect");
+    if (!questionSelect.options.length) {
+      questionSelect.innerHTML = questions.map((q, i) =>
+        '<option value="' + i + '">' + escapeHTML(q) + '</option>'
+      ).join("");
+    }
 
     document.getElementById("status").textContent =
       revealed
@@ -652,7 +670,8 @@ async function nextRound() {
       return msg("Revele as respostas antes de continuar.");
     }
 
-    const question = getNextQuestion();
+    const selectedIndex = Number(document.getElementById("questionSelect").value || 0);
+    const question = questions[selectedIndex] || getNextQuestion();
 
     const {error} = await supabaseClient.rpc("next_game_round", {
       p_room_id: roomId,
