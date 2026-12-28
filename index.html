@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -6,71 +7,240 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>EU JÁ / EU NUNCA</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080808;color:#f5f5f5;font-family:Arial,sans-serif;min-height:100vh;display:grid;place-items:center;padding:22px}
-main{width:100%;max-width:650px;text-align:center}
-.tag{letter-spacing:5px;color:#888;font-size:11px}
-h1{font-size:clamp(42px,10vw,76px);letter-spacing:-4px;margin:18px 0}
-h1 span{color:#777}
-.sub{color:#888;margin-bottom:35px}
-.panel{background:#111;border:1px solid #292929;padding:28px 22px;border-radius:14px;margin-top:18px}
-input{width:100%;padding:15px;background:#080808;border:1px solid #444;border-radius:7px;color:white;margin:8px 0 15px;font-size:16px}
-button{padding:15px 19px;border:1px solid #555;background:#eee;color:#080808;border-radius:7px;font-weight:bold;cursor:pointer;margin:5px}
-button.secondary{background:transparent;color:white}
-button:disabled{opacity:.35;cursor:not-allowed}
-.actions{display:flex;justify-content:center;flex-wrap:wrap}
-.question{font-size:clamp(23px,5vw,35px);line-height:1.35;margin:28px 0}
-.muted{color:#888;font-size:13px}
-.hidden{display:none!important}
-#message{min-height:22px;color:#aaa;margin-top:15px}
-.player{padding:10px;border-bottom:1px solid #292929;text-align:left;color:#ccc}
-.answer{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #292929}
-.code{font-size:30px;letter-spacing:6px;font-weight:bold}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #080808;
+  color: #f5f5f5;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+main {
+  width: 100%;
+  max-width: 650px;
+  text-align: center;
+}
+
+.tag {
+  letter-spacing: 5px;
+  color: #888;
+  font-size: 11px;
+}
+
+h1 {
+  font-size: clamp(42px, 10vw, 76px);
+  letter-spacing: -4px;
+  margin: 18px 0;
+}
+
+h1 span {
+  color: #777;
+}
+
+.sub {
+  color: #888;
+  margin-bottom: 35px;
+}
+
+.panel {
+  background: #111;
+  border: 1px solid #292929;
+  padding: 28px 22px;
+  border-radius: 14px;
+  margin-top: 18px;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  background: #080808;
+  border: 1px solid #444;
+  border-radius: 7px;
+  color: white;
+  margin: 8px 0 15px;
+  font-size: 16px;
+}
+
+button {
+  padding: 15px 19px;
+  border: 1px solid #555;
+  background: #eee;
+  color: #080808;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 5px;
+}
+
+button.secondary {
+  background: transparent;
+  color: white;
+}
+
+button:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.question {
+  font-size: clamp(23px, 5vw, 35px);
+  line-height: 1.35;
+  margin: 28px 0;
+}
+
+.muted {
+  color: #888;
+  font-size: 13px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#message {
+  min-height: 22px;
+  color: #aaa;
+  margin-top: 15px;
+}
+
+.player {
+  padding: 10px;
+  border-bottom: 1px solid #292929;
+  text-align: left;
+  color: #ccc;
+}
+
+.answer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  border-bottom: 1px solid #292929;
+}
+
+.code {
+  font-size: 30px;
+  letter-spacing: 6px;
+  font-weight: bold;
+  margin: 15px;
+}
+
+hr {
+  border-color: #292929;
+  margin: 25px 0;
+}
+
+@media(max-width:480px) {
+  .panel {
+    padding: 22px 15px;
+  }
+
+  button {
+    width: 100%;
+  }
+}
 </style>
 </head>
+
 <body>
 <main>
+
 <div class="tag">UM JOGO ENTRE AMIGOS</div>
+
 <h1>EU JÁ <span>/</span><br>EU NUNCA</h1>
+
 <p class="sub">Até onde as respostas vão chegar?</p>
 
 <section id="home" class="panel">
+
 <h2>ENTRAR NA PARTIDA</h2>
 <p class="muted">Escolha seu apelido para começar.</p>
+
 <input id="nickname" maxlength="24" placeholder="Seu apelido">
+
 <button onclick="createRoom()">CRIAR SALA</button>
-<hr style="border-color:#292929;margin:25px 0">
+
+<hr>
+
 <input id="roomCode" maxlength="6" placeholder="Código da sala">
+
 <button class="secondary" onclick="joinRoom()">ENTRAR NA SALA</button>
+
 </section>
 
 <section id="game" class="panel hidden">
-<p class="muted" id="roomLabel">SALA</p>
+
+<p class="muted">SALA</p>
+
 <div class="code" id="codeDisplay"></div>
+
 <h3 id="hostLabel"></h3>
+
 <div id="players"></div>
-<div class="question" id="question">Aguardando o anfitrião...</div>
+
+<div class="question" id="question">
+Aguardando o anfitrião iniciar...
+</div>
+
 <p class="muted" id="roundLabel"></p>
+
 <div id="voting" class="actions hidden">
 <button onclick="sendAnswer('EU JÁ')">EU JÁ</button>
 <button class="secondary" onclick="sendAnswer('EU NUNCA')">EU NUNCA</button>
 </div>
+
 <p id="status" class="muted"></p>
+
 <div id="results"></div>
+
 <div class="actions">
-<button id="revealButton" onclick="reveal()" class="hidden">REVELAR RESPOSTAS</button>
-<button id="nextButton" onclick="nextRound()" class="hidden">PRÓXIMA PERGUNTA →</button>
+
+<button id="revealButton" onclick="reveal()" class="hidden">
+REVELAR RESPOSTAS
+</button>
+
+<button id="nextButton" onclick="nextRound()" class="hidden">
+INICIAR JOGO
+</button>
+
 </div>
+
 </section>
+
 <p id="message"></p>
-<p class="muted">Você pode pular qualquer pergunta. Jogue com respeito.</p>
+
+<p class="muted">Você pode deixar de responder qualquer pergunta. Jogue com respeito.</p>
+
 </main>
 
 <script>
-const SUPABASE_URL = "https://kaucnakbpgkkejvabhjk.supabase.co";
-const SUPABASE_KEY = "sb_publishable_hFwNpzuTb6r67sKN1TaXjA_K5i41O1t";
+
+// CONFIGURAÇÃO DO SUPABASE
+// Mantenha aqui os mesmos valores que já estavam no seu arquivo.
+
+const SUPABASE_URL = "COLE_A_MESMA_URL_QUE_JA_ESTAVA_NO_ARQUIVO";
+const SUPABASE_KEY = "COLE_A_MESMA_CHAVE_QUE_JA_ESTAVA_NO_ARQUIVO";
+
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+
+// PERGUNTAS
 
 const questions = [
 "Já gostei de alguém e nunca contei?",
@@ -102,8 +272,31 @@ const questions = [
 "Já senti que estava sobrando em um grupo?",
 "Já fiz algo só para impressionar alguém?",
 "Já tive uma primeira impressão completamente errada?",
-"Já quis voltar no tempo para mudar uma escolha?"
+"Já quis voltar no tempo para mudar uma escolha?",
+"Já fiquei com vergonha de admitir que estava errado?",
+"Já tive uma conversa que mudou minha opinião?",
+"Já descobri que alguém falava de mim?",
+"Já fiquei nervoso esperando uma resposta?",
+"Já senti saudade de alguém que não vejo mais?",
+"Já escondi que estava triste para não preocupar alguém?",
+"Já tive uma amizade que começou de um jeito inesperado?",
+"Já fiquei com ciúmes de uma amizade?",
+"Já tive vontade de pedir desculpas e não consegui?",
+"Já fui a última pessoa a descobrir uma novidade?",
+"Já inventei uma história para parecer interessante?",
+"Já fui pego olhando para alguém?",
+"Já fiquei acordado pensando em uma conversa?",
+"Já apaguei uma mensagem antes de enviar?",
+"Já senti vergonha de uma publicação antiga?",
+"Já tive uma opinião diferente de todo mundo no grupo?",
+"Já fui surpreendido por uma declaração de amizade?",
+"Já fiz uma promessa que não consegui cumprir?",
+"Já tive uma surpresa que nunca esqueci?",
+"Já guardei uma lembrança por muito tempo?"
 ];
+
+
+// ESTADO DO JOGO
 
 let roomId = null;
 let playerId = null;
@@ -113,113 +306,373 @@ let revealed = false;
 let answered = false;
 let channel = null;
 
-function msg(text){
- document.getElementById("message").textContent=text;
+
+// FUNÇÕES BÁSICAS
+
+function msg(text) {
+  document.getElementById("message").textContent = text;
 }
-function nickname(){
- return document.getElementById("nickname").value.trim();
+
+function nickname() {
+  return document.getElementById("nickname").value.trim();
 }
-async function signIn(){
- const {data,error}=await db.auth.getSession();
- if(error) throw error;
- if(data.session) return;
- const {error:loginError}=await db.auth.signInAnonymously();
- if(loginError) throw loginError;
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[c]));
 }
-async function createRoom(){
- try{
-  if(!nickname()) return msg("Digite seu apelido.");
-  await signIn();
-  const {data,error}=await db.rpc("create_game_room",{p_nickname:nickname()});
-  if(error) throw error;
-  roomId=data[0].room_id;
-  playerId=data[0].player_id;
-  isHost=true;
-  await enterGame(data[0].room_code);
- }catch(e){msg(e.message)}
+
+
+// AUTENTICAÇÃO
+
+async function signIn() {
+  const {data, error} = await db.auth.getSession();
+
+  if (error) throw error;
+
+  if (data.session) return;
+
+  const {error: loginError} = await db.auth.signInAnonymously();
+
+  if (loginError) throw loginError;
 }
-async function joinRoom(){
- try{
-  if(!nickname()) return msg("Digite seu apelido.");
-  const code=document.getElementById("roomCode").value.trim();
-  if(!code) return msg("Digite o código da sala.");
-  await signIn();
-  const {data,error}=await db.rpc("join_game_room",{p_code:code,p_nickname:nickname()});
-  if(error) throw error;
-  playerId=data;
-  const {data:rooms,error:roomError}=await db.from("rooms").select("id").eq("code",code.toUpperCase()).single();
-  if(roomError) throw roomError;
-  roomId=rooms.id;
-  isHost=false;
-  await enterGame(code.toUpperCase());
- }catch(e){msg(e.message)}
+
+
+// CRIAR SALA
+
+async function createRoom() {
+  try {
+    if (!nickname()) {
+      return msg("Digite seu apelido.");
+    }
+
+    await signIn();
+
+    const {data, error} = await db.rpc("create_game_room", {
+      p_nickname: nickname()
+    });
+
+    if (error) throw error;
+
+    roomId = data[0].room_id;
+    playerId = data[0].player_id;
+    isHost = true;
+
+    await enterGame(data[0].room_code);
+
+  } catch (e) {
+    msg(e.message);
+  }
 }
-async function enterGame(code){
- document.getElementById("home").classList.add("hidden");
- document.getElementById("game").classList.remove("hidden");
- document.getElementById("codeDisplay").textContent=code;
- channel=db.channel("room-"+roomId)
- .on("postgres_changes",{event:"*",schema:"public",table:"rooms",filter:"id=eq."+roomId},refresh)
- .on("postgres_changes",{event:"*",schema:"public",table:"players",filter:"room_id=eq."+roomId},refresh)
- .on("postgres_changes",{event:"*",schema:"public",table:"answers",filter:"room_id=eq."+roomId},refresh)
- .subscribe();
- await refresh();
+
+
+// ENTRAR NA SALA
+
+async function joinRoom() {
+  try {
+    if (!nickname()) {
+      return msg("Digite seu apelido.");
+    }
+
+    const code = document.getElementById("roomCode").value.trim().toUpperCase();
+
+    if (!code) {
+      return msg("Digite o código da sala.");
+    }
+
+    await signIn();
+
+    const {data, error} = await db.rpc("join_game_room", {
+      p_code: code,
+      p_nickname: nickname()
+    });
+
+    if (error) throw error;
+
+    playerId = data;
+
+    const {data: rooms, error: roomError} = await db
+      .from("rooms")
+      .select("id")
+      .eq("code", code)
+      .single();
+
+    if (roomError) throw roomError;
+
+    roomId = rooms.id;
+    isHost = false;
+
+    await enterGame(code);
+
+  } catch (e) {
+    msg(e.message);
+  }
 }
-async function refresh(){
- if(!roomId)return;
- const {data:status,error}=await db.rpc("get_game_status",{p_room_id:roomId});
- if(error)return msg(error.message);
- const s=status[0];
- round=s.round_number;
- revealed=s.revealed;
- isHost=s.is_host;
- document.getElementById("question").textContent=s.current_question||"Aguardando o anfitrião iniciar...";
- document.getElementById("roundLabel").textContent="RODADA "+round;
- document.getElementById("hostLabel").textContent=isHost?"VOCÊ É O ANFITRIÃO":"AGUARDANDO O ANFITRIÃO";
- const {data:players}=await db.from("players").select("id,nickname,is_host").eq("room_id",roomId);
- document.getElementById("players").innerHTML=players.map(p=>`<div class="player">${escapeHTML(p.nickname)} ${p.is_host?"— ANFITRIÃO":""}</div>`).join("");
- const {data:mine}=await db.from("answers").select("id").eq("room_id",roomId).eq("player_id",playerId).eq("round_number",round);
- answered=!!(mine&&mine.length);
- document.getElementById("voting").classList.toggle("hidden",round===0||revealed||answered);
- document.getElementById("status").textContent=revealed?"RESPOSTAS REVELADAS":s.answered_count+" de "+s.player_count+" jogadores responderam.";
- document.getElementById("revealButton").classList.toggle("hidden",!isHost||revealed||round===0);
- document.getElementById("nextButton").classList.toggle("oculto",!isHost||(!revelado&&rodada!==0));
-document.getElementById("nextButton").textContent=rodada===0?"INICIAR JOGO":"PRÓXIMA PERGUNTA";
- document.getElementById("results").innerHTML="";
- if(revealed){
-  const {data:answers}=await db.from("answers").select("player_id,choice").eq("room_id",roomId).eq("round_number",round);
-  const {data:allPlayers}=await db.from("players").select("id,nickname").eq("room_id",roomId);
-  document.getElementById("results").innerHTML=allPlayers.map(p=>{
-   const a=answers.find(x=>x.player_id===p.id);
-   return `<div class="answer"><span>${escapeHTML(p.nickname)}</span><b>${a?a.choice:"Não respondeu"}</b></div>`;
-  }).join("");
- }
-}
-function escapeHTML(s){
- return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-async function sendAnswer(choice){
- try{
-  const {error}=await db.rpc("submit_game_answer",{p_room_id:roomId,p_choice:choice});
-  if(error)throw error;
-  answered=true;
-  document.getElementById("voting").classList.add("hidden");
-  msg("Resposta enviada. Aguarde os outros jogadores.");
+
+
+// ABRIR PARTIDA
+
+async function enterGame(code) {
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("game").classList.remove("hidden");
+
+  document.getElementById("codeDisplay").textContent = code;
+
+  if (channel) {
+    await db.removeChannel(channel);
+  }
+
+  channel = db.channel("room-" + roomId)
+    .on("postgres_changes", {
+      event: "*",
+      schema: "public",
+      table: "rooms",
+      filter: "id=eq." + roomId
+    }, refresh)
+    .on("postgres_changes", {
+      event: "*",
+      schema: "public",
+      table: "players",
+      filter: "room_id=eq." + roomId
+    }, refresh)
+    .on("postgres_changes", {
+      event: "*",
+      schema: "public",
+      table: "answers",
+      filter: "room_id=eq." + roomId
+    }, refresh)
+    .subscribe();
+
   await refresh();
- }catch(e){msg(e.message)}
 }
-async function reveal(){
- const {error}=await db.rpc("reveal_game_answers",{p_room_id:roomId});
- if(error)return msg(error.message);
- await refresh();
+
+
+// ATUALIZAR PARTIDA
+
+async function refresh() {
+  if (!roomId) return;
+
+  try {
+    const {data: status, error} = await db.rpc("get_game_status", {
+      p_room_id: roomId
+    });
+
+    if (error) throw error;
+
+    const s = Array.isArray(status) ? status[0] : status;
+
+    if (!s) throw new Error("Não foi possível carregar a sala.");
+
+    round = Number(s.round_number);
+    revealed = Boolean(s.revealed);
+    isHost = Boolean(s.is_host);
+
+    document.getElementById("question").textContent =
+      s.current_question || "Aguardando o anfitrião iniciar...";
+
+    document.getElementById("roundLabel").textContent =
+      "RODADA " + round;
+
+    document.getElementById("hostLabel").textContent =
+      isHost ? "VOCÊ É O ANFITRIÃO" : "AGUARDANDO O ANFITRIÃO";
+
+    const {data: players, error: playersError} = await db
+      .from("players")
+      .select("id,nickname,is_host")
+      .eq("room_id", roomId);
+
+    if (playersError) throw playersError;
+
+    document.getElementById("players").innerHTML =
+      (players || []).map(p =>
+        `<div class="player">${escapeHTML(p.nickname)} ${p.is_host ? "— ANFITRIÃO" : ""}</div>`
+      ).join("");
+
+    const {data: mine, error: mineError} = await db
+      .from("answers")
+      .select("id")
+      .eq("room_id", roomId)
+      .eq("player_id", playerId)
+      .eq("round_number", round);
+
+    if (mineError) throw mineError;
+
+    answered = Boolean(mine && mine.length);
+
+    document.getElementById("voting").classList.toggle(
+      "hidden",
+      round === 0 || revealed || answered
+    );
+
+    document.getElementById("status").textContent =
+      revealed
+        ? "RESPOSTAS REVELADAS"
+        : s.answered_count + " de " + s.player_count + " jogadores responderam.";
+
+    // BOTÃO DE REVELAR
+
+    const allAnswered =
+      Number(s.player_count) > 0 &&
+      Number(s.answered_count) === Number(s.player_count);
+
+    document.getElementById("revealButton").classList.toggle(
+      "hidden",
+      !isHost || revealed || round === 0 || !allAnswered
+    );
+
+    // BOTÃO DE INICIAR / PRÓXIMA PERGUNTA
+
+    const nextButton = document.getElementById("nextButton");
+
+    nextButton.classList.toggle(
+      "hidden",
+      !isHost || (round !== 0 && !revealed)
+    );
+
+    nextButton.textContent =
+      round === 0 ? "INICIAR JOGO" : "PRÓXIMA PERGUNTA →";
+
+    // RESULTADOS
+
+    document.getElementById("results").innerHTML = "";
+
+    if (revealed) {
+      const {data: answers, error: answersError} = await db
+        .from("answers")
+        .select("player_id,choice")
+        .eq("room_id", roomId)
+        .eq("round_number", round);
+
+      if (answersError) throw answersError;
+
+      document.getElementById("results").innerHTML =
+        (players || []).map(p => {
+          const a = answers.find(x => x.player_id === p.id);
+
+          return `
+            <div class="answer">
+              <span>${escapeHTML(p.nickname)}</span>
+              <b>${a ? escapeHTML(a.choice) : "Não respondeu"}</b>
+            </div>
+          `;
+        }).join("");
+    }
+
+  } catch (e) {
+    msg(e.message);
+  }
 }
-async function nextRound(){
- const available=questions.filter(q=>q!==document.getElementById("question").textContent);
- const q=available[Math.floor(Math.random()*available.length)];
- const {error}=await db.rpc("next_game_round",{p_room_id:roomId,p_question:q});
- if(error)return msg(error.message);
- await refresh();
+
+
+// RESPONDER
+
+async function sendAnswer(choice) {
+  try {
+    if (answered) return;
+
+    const {error} = await db.rpc("submit_game_answer", {
+      p_room_id: roomId,
+      p_choice: choice
+    });
+
+    if (error) throw error;
+
+    answered = true;
+
+    document.getElementById("voting").classList.add("hidden");
+
+    msg("Resposta enviada. Aguarde os outros jogadores.");
+
+    await refresh();
+
+  } catch (e) {
+    msg(e.message);
+  }
 }
+
+
+// REVELAR RESPOSTAS
+
+async function reveal() {
+  try {
+    const {error} = await db.rpc("reveal_game_answers", {
+      p_room_id: roomId
+    });
+
+    if (error) throw error;
+
+    await refresh();
+
+  } catch (e) {
+    msg(e.message);
+  }
+}
+
+
+// ESCOLHER PERGUNTA SEM REPETIR
+
+function getNextQuestion() {
+  const storageKey = "eu_nunca_used_" + roomId;
+
+  let used = [];
+
+  try {
+    used = JSON.parse(localStorage.getItem(storageKey) || "[]");
+  } catch {
+    used = [];
+  }
+
+  let available = questions.filter(q => !used.includes(q));
+
+  if (available.length === 0) {
+    used = [];
+    available = [...questions];
+  }
+
+  const selected =
+    available[Math.floor(Math.random() * available.length)];
+
+  used.push(selected);
+
+  localStorage.setItem(storageKey, JSON.stringify(used));
+
+  return selected;
+}
+
+
+// INICIAR / PRÓXIMA RODADA
+
+async function nextRound() {
+  try {
+    if (!isHost) return;
+
+    if (round > 0 && !revealed) {
+      return msg("Revele as respostas antes de continuar.");
+    }
+
+    const question = getNextQuestion();
+
+    const {error} = await db.rpc("next_game_round", {
+      p_room_id: roomId,
+      p_question: question
+    });
+
+    if (error) throw error;
+
+    msg("");
+
+    await refresh();
+
+  } catch (e) {
+    msg(e.message);
+  }
+}
+
 </script>
 </body>
 </html>
