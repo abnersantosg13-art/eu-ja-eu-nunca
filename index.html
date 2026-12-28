@@ -183,7 +183,8 @@ async function refresh(){
  document.getElementById("voting").classList.toggle("hidden",round===0||revealed||answered);
  document.getElementById("status").textContent=revealed?"RESPOSTAS REVELADAS":s.answered_count+" de "+s.player_count+" jogadores responderam.";
  document.getElementById("revealButton").classList.toggle("hidden",!isHost||revealed||round===0);
- document.getElementById("nextButton").classList.toggle("hidden",!isHost||!revealed);
+ document.getElementById("nextButton").classList.toggle("oculto",!isHost||(!revelado&&rodada!==0));
+document.getElementById("nextButton").textContent=rodada===0?"INICIAR JOGO":"PRÓXIMA PERGUNTA";
  document.getElementById("results").innerHTML="";
  if(revealed){
   const {data:answers}=await db.from("answers").select("player_id,choice").eq("room_id",roomId).eq("round_number",round);
