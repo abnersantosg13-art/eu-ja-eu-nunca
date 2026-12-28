@@ -175,8 +175,13 @@ hr {
 <input id="nickname" maxlength="24" placeholder="Seu apelido">
 
 <button onclick="createRoom()">CRIAR SALA</button>
+document.getElementById("nextButton").classList.toggle(
+  "hidden",
+  !isHost || (round !== 0 && !revealed)
+);
 
-<hr>
+document.getElementById("nextButton").textContent =
+  round === 0 ? "INICIAR JOGO" : "PRÓXIMA PERGUNTA";
 
 <input id="roomCode" maxlength="6" placeholder="Código da sala">
 
