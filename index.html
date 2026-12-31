@@ -198,9 +198,11 @@ Aguardando o anfitrião iniciar...
 <p class="muted" id="roundLabel"></p>
 
 <div id="hostQuestionBox" class="hidden">
-  <p class="muted">ESCOLHA A PERGUNTA DA RODADA</p>
-  <select id="questionSelect" style="width:100%;padding:14px;background:#080808;color:white;border:1px solid #444;border-radius:7px;margin:10px 0">
-  </select>
+  <p class="muted">ESCREVA A PERGUNTA DA RODADA</p>
+  <textarea id="customQuestion" maxlength="300" rows="3"
+    placeholder="Digite aqui a pergunta que quiser..."
+    style="width:100%;padding:14px;background:#080808;color:white;border:1px solid #444;border-radius:7px;margin:10px 0;font:inherit;resize:vertical"></textarea>
+  <p class="muted">Até 300 caracteres. Os outros jogadores verão a pergunta.</p>
 </div>
 
 <div id="voting" class="actions hidden">
@@ -517,12 +519,6 @@ async function refresh() {
       !isHost || (round > 0 && !revealed)
     );
 
-    const questionSelect = document.getElementById("questionSelect");
-    if (!questionSelect.options.length) {
-      questionSelect.innerHTML = questions.map((q, i) =>
-        '<option value="' + i + '">' + escapeHTML(q) + '</option>'
-      ).join("");
-    }
 
     document.getElementById("status").textContent =
       revealed
@@ -670,8 +666,15 @@ async function nextRound() {
       return msg("Revele as respostas antes de continuar.");
     }
 
-    const selectedIndex = Number(document.getElementById("questionSelect").value || 0);
-    const question = questions[selectedIndex] || getNextQuestion();
+    const question = document.getElementById("customQuestion").value.trim();
+
+    if (!question) {
+      return msg("Escreva uma pergunta antes de iniciar a rodada.");
+    }
+
+    if (question.length > 300) {
+      return msg("A pergunta deve ter até 300 caracteres.");
+    }
 
     const {error} = await supabaseClient.rpc("next_game_round", {
       p_room_id: roomId,
